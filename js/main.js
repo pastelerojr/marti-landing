@@ -472,6 +472,10 @@
       btn.disabled = true;
       label.textContent = 'Enviando…';
       setStatus('', '');
+      // FormSubmit a veces tarda: avisamos que sigue en curso para que nadie piense que se colgó
+      const slowTimer = setTimeout(() => {
+        setStatus('', 'Está tardando un poco más de lo normal, pero se sigue enviando. No cierres la página.');
+      }, 8000);
 
       try {
         const res = await fetch(form.dataset.ajaxAction, {
@@ -489,6 +493,7 @@
       } catch (err) {
         setStatus('error', 'No pudimos enviar el mensaje. Probá de nuevo en unos minutos. ' + IG_FALLBACK);
       } finally {
+        clearTimeout(slowTimer);
         btn.disabled = false;
         label.textContent = 'Enviar consulta';
       }
