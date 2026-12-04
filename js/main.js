@@ -409,6 +409,17 @@
   }
 
   /* ---------------------------------------------------------------
+     Mi show: el botón "Consultar" de cada formato lleva al contacto y
+     deja el formato escrito en el mensaje (si todavía está vacío).
+     --------------------------------------------------------------- */
+  $$('.format-cta').forEach((link) => link.addEventListener('click', () => {
+    const message = $('#message');
+    if (message && !message.value.trim()) {
+      message.value = `Hola Marti, me interesa el formato ${link.dataset.format}. `;
+    }
+  }));
+
+  /* ---------------------------------------------------------------
      Formulario de contacto (FormSubmit vía AJAX)
      Sin JS, el formulario se envía igual de la forma tradicional.
      --------------------------------------------------------------- */
