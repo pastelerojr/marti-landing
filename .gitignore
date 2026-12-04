@@ -2,3 +2,9 @@
 .DS_Store
 *.tmp
 *.bak
+
+# Videos originales de los covers (muy pesados): la web usa las versiones de assets/video
+images and videos/Videos de covers para hacer showcase/
+
+# Configuración local de Claude Code
+.claude/

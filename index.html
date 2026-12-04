@@ -2,273 +2,448 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Marti Manduci | Cantante y Compositora</title>
-  <meta name="description" content="Sitio oficial de Marti Manduci. Descubre su música pop y r&b, su historia y próximos lanzamientos.">
-  
-  <!-- Enlazamos fuentes de Google Fonts (Playfair Display para títulos, Inter para textos) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Marti Manduci | Cantante · Pop, R&amp;B y Soul</title>
+  <meta name="description" content="Marti Manduci, cantante de Buenos Aires. Show vocal en formato solista o acústico que combina la fuerza del pop actual con la sensibilidad del soul y el R&amp;B. Escribile para tu evento o proyecto.">
+  <meta name="theme-color" content="#0c0809">
+
+  <!-- Vista previa al compartir el link -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Marti Manduci | Cantante">
+  <meta property="og:description" content="Un show vocal que combina la fuerza del pop actual con la sensibilidad de las grandes voces del soul y R&amp;B.">
+  <link rel="canonical" href="https://marti-landing.vercel.app/">
+  <meta property="og:url" content="https://marti-landing.vercel.app/">
+  <meta property="og:image" content="https://marti-landing.vercel.app/assets/img/og-marti-manduci.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es_AR">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="images and videos/favicon.svg">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-  
-  <!-- Archivo CSS principal -->
-  <link rel="stylesheet" href="css/style.css">
-  
-  <!-- Favicon (Icono del sitio web) -->
-  <link rel="icon" type="image/svg+xml" href="images and videos/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- La imagen principal se pide cuanto antes para que la portada aparezca rápido -->
+  <link rel="preload" as="image" type="image/webp"
+        imagesrcset="assets/img/portada-720.webp 720w, assets/img/portada-1080.webp 1080w, assets/img/portada-1600.webp 1600w"
+        imagesizes="(min-width: 960px) 56vw, 100vw">
+
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <!-- Marca que JS está activo: las animaciones de aparición solo se aplican en ese caso -->
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-  <!-- ======================== NAVBAR ======================== -->
-  <!-- La etiqueta <nav> se usa para la navegación principal de la página -->
-  <nav class="navbar" id="navbar">
-    <div class="navbar-container">
-      <a href="#hero" class="brand">
-        <img src="images and videos/logo-blanco.png" alt="Marti Manduci Logo" class="brand-logo">
+  <!-- ======================== ENCABEZADO ======================== -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#inicio" class="brand" aria-label="Marti Manduci, ir al inicio">
+        <img src="assets/img/logo-blanco-480.webp" alt="" width="480" height="66" class="brand-logo">
       </a>
-      
-      <!-- Menú de links internos -->
-      <ul class="nav-links">
-        <li><a href="#hero">Inicio</a></li>
-        <li><a href="#biografia">Biografía</a></li>
-        <li><a href="#musica">Música</a></li>
-        <li><a href="#show">Show</a></li>
-        <li><a href="#contacto">Contacto</a></li>
-      </ul>
 
-      <!-- Iconos de redes sociales en el Navbar -->
-      <div class="nav-socials">
-        <!-- Instagram -->
-        <a href="https://www.instagram.com/martimanduci" target="_blank" rel="noopener noreferrer">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-        </a>
-        <!-- TikTok -->
-        <a href="https://www.tiktok.com/@martimanduci_?_r=1&_t=ZS-95cQZXSJfAy" target="_blank" rel="noopener noreferrer">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
-        </a>
-        <!-- Email (Dirige a la sección de contacto) -->
-        <a href="#contacto" title="Contacto">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-        </a>
-      </div>
+      <nav class="main-nav" aria-label="Secciones">
+        <ul>
+          <li><a href="#contacto">Contacto</a></li>
+          <li><a href="#show">Mi show</a></li>
+          <li><a href="#musica">Música</a></li>
+          <li><a href="#covers">Covers</a></li>
+          <li><a href="#historia">Historia</a></li>
+        </ul>
+      </nav>
 
-      <!-- Botón de Menú Hamburguesa (visible solo en móviles) -->
-      <button class="hamburger" id="hamburger" aria-label="Abrir Menú">
-        <span></span>
-        <span></span>
-        <span></span>
+      <a href="#contacto" class="btn btn-small btn-primary header-cta">Hablemos</a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="menu-toggle-label">Menú</span>
+        <span class="menu-toggle-icon" aria-hidden="true"><span></span><span></span></span>
       </button>
     </div>
-  </nav>
-
-  <!-- Menú Móvil Desplegable -->
-  <div class="mobile-menu" id="mobile-menu">
-    <ul>
-      <li><a href="#hero" class="mobile-link">Inicio</a></li>
-      <li><a href="#biografia" class="mobile-link">Biografía</a></li>
-      <li><a href="#musica" class="mobile-link">Música</a></li>
-      <li><a href="#show" class="mobile-link">Show</a></li>
-      <li><a href="#contacto" class="mobile-link">Contacto</a></li>
-    </ul>
-  </div>
-
-  <!-- ======================== HERO SECTION ======================== -->
-  <!-- Esta sección es la portada. El div parallax-bg se animará con GSAP -->
-  <header id="hero" class="hero-section">
-    <!-- Imagen oficial de portada cargada por el usuario -->
-    <div class="parallax-bg" style="background-image: url('images and videos/Foto de portada.jpg');"></div>
-    <div class="hero-overlay"></div>
-    
-    <div class="hero-content">
-      <img src="images and videos/logo-blanco.png" alt="Marti Manduci" class="hero-logo">
-      <p class="hero-subtitle">Un show vocal que combina la fuerza del pop actual con la sensibilidad de las grandes voces del soul y R&B</p>
-      <a href="#musica" class="btn-primary">Escuchar Ahora</a>
-    </div>
-    
-    <!-- Flecha animada indicadora de scroll -->
-    <a href="#biografia" class="scroll-indicator">
-      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 5v14M19 12l-7 7-7-7"/>
-      </svg>
-    </a>
   </header>
 
-  <!-- ======================== BIOGRAFÍA ======================== -->
-  <section id="biografia" class="bio-section">
-    <div class="container bio-container">
-      <div class="bio-text">
-        <h2 class="section-title gs-reveal">Sobre Marti</h2>
-        <!-- Dividimos el texto en párrafos para animarlos individualmente -->
-        <p class="gs-reveal">Con un rango vocal de 4 octavas, Marti Manduci es una cantante y compositora nacida en 2003 en Buenos Aires, Argentina. Con una fuerte pasión por la música, combina melodías suaves con letras profundas y emotivas.</p>
-        <p class="gs-reveal">Desde los 6 años se dedica a cantar y trabajar en su voz, fusionando Pop y R&B con una sensibilidad única.</p>
-        <p class="gs-reveal">Sigue los pasos de sus grandes influencias en la música, como Whitney Houston, Mariah Carey, Céline Dion, Demi Lovato y Ariana Grande.</p>
+  <!-- Menú en pantalla completa para celulares -->
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="Secciones (menú móvil)">
+      <ol class="mobile-menu-list">
+        <li><a href="#contacto"><span>01</span>Contacto</a></li>
+        <li><a href="#show"><span>02</span>Mi show</a></li>
+        <li><a href="#musica"><span>03</span>Música</a></li>
+        <li><a href="#covers"><span>04</span>Covers</a></li>
+        <li><a href="#historia"><span>05</span>Historia de Marti</a></li>
+      </ol>
+    </nav>
+    <div class="mobile-menu-socials">
+      <a href="https://www.instagram.com/martimanduci" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.tiktok.com/@martimanduci_" target="_blank" rel="noopener noreferrer">TikTok</a>
+      <a href="https://www.youtube.com/@MartiManduci" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://open.spotify.com/artist/613LlOhZqqAM2Y073pHQsm" target="_blank" rel="noopener noreferrer">Spotify</a>
+    </div>
+  </div>
+
+  <main id="contenido">
+
+    <!-- ======================== 1. HOOK / PORTADA ======================== -->
+    <section id="inicio" class="hero" aria-labelledby="hero-title">
+      <div class="hero-media">
+        <img src="assets/img/portada-1080.webp"
+             srcset="assets/img/portada-720.webp 720w, assets/img/portada-1080.webp 1080w, assets/img/portada-1600.webp 1600w"
+             sizes="(min-width: 960px) 56vw, 100vw"
+             width="1600" height="2131" alt="Marti Manduci sentada en un escenario a oscuras, bajo un foco de luz y rodeada de velas" fetchpriority="high">
       </div>
-      <div class="bio-video gs-reveal">
-        <h3 class="section-title" style="font-size: 2rem; margin-bottom: 20px;">Presentación</h3>
-        <div class="video-container" id="presentation-video-wrapper">
-          <video id="presentation-video" poster="images and videos/Fotos/_DSC1216.jpg" muted playsinline controls>
-            <source src="images and videos/Video de presentación.mp4" type="video/mp4">
-            Tu navegador no soporta el formato de video.
-          </video>
+
+      <div class="hero-content">
+        <p class="eyebrow hero-anim">Cantante · Pop · R&amp;B · Soul</p>
+        <h1 id="hero-title" class="hero-title hero-anim">
+          <img src="assets/img/logo-blanco-1400.webp" alt="Marti Manduci" width="1400" height="193">
+        </h1>
+        <p class="hero-lead hero-anim">Un show vocal que combina la fuerza del pop actual con la sensibilidad de las grandes voces del <em>soul</em> y <em>R&amp;B</em>.</p>
+
+        <div class="hero-actions hero-anim">
+          <a href="#contacto" class="btn btn-primary">Escribile a Marti</a>
+          <a href="#show" class="btn btn-ghost">
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg>
+            Ver el show
+          </a>
         </div>
+
+        <ul class="hero-facts hero-anim" aria-label="En pocas palabras">
+          <li><strong>4 octavas</strong> de rango vocal</li>
+          <li><strong>Solista</strong> o <strong>acústico</strong></li>
+          <li><strong>Buenos Aires</strong>, Argentina</li>
+        </ul>
+      </div>
+
+      <a href="#contacto" class="scroll-cue" aria-hidden="true" tabindex="-1"><span></span></a>
+    </section>
+
+    <!-- Cinta de estilos: refuerza la identidad musical entre la portada y el contacto -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Pop</span><i>✦</i><span>R&amp;B</span><i>✦</i><span>Soul</span><i>✦</i><span>Voz en vivo</span><i>✦</i><span>Formato solista</span><i>✦</i><span>Formato acústico</span><i>✦</i>
+        <span>Pop</span><i>✦</i><span>R&amp;B</span><i>✦</i><span>Soul</span><i>✦</i><span>Voz en vivo</span><i>✦</i><span>Formato solista</span><i>✦</i><span>Formato acústico</span><i>✦</i>
       </div>
     </div>
-  </section>
 
-  <!-- ======================== MÚSICA ======================== -->
-  <section id="musica" class="music-section">
-    <div class="container">
-      <h2 class="section-title text-center gs-reveal">Su Música</h2>
-      
-      <div class="music-content gs-reveal">
-        <!-- Reproductor Embebido de Spotify -->
-        <!-- Utilizamos un iframe para insertar el reproductor oficial -->
-        <div class="spotify-embed">
-          <iframe style="border-radius:12px" src="https://open.spotify.com/embed/artist/613LlOhZqqAM2Y073pHQsm?utm_source=generator&theme=0" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-        </div>
-        
-        <!-- Reproductor Embebido de YouTube -->
-        <div class="youtube-embed">
-          <iframe width="100%" height="352" src="https://www.youtube.com/embed/yd74XTLviMw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="border-radius:12px;"></iframe>
-        </div>
-      </div>
-    </div>
-  </section>
+    <!-- ======================== 2. CONTACTO ======================== -->
+    <section id="contacto" class="section contact" aria-labelledby="contacto-title">
+      <div class="container contact-grid">
+        <div class="contact-intro reveal">
+          <p class="eyebrow">Contacto</p>
+          <h2 id="contacto-title" class="section-title">¿Creamos algo <em>increíble</em> juntos?</h2>
+          <p class="section-lead">Contale a Marti sobre tu evento o proyecto: la fecha, el lugar y lo que tenés en mente. Te contactaremos para diseñar una experiencia musical personalizada.</p>
 
-  <!-- ======================== COVERS ======================== -->
-  <section id="covers" class="music-section">
-    <div class="container">
-      <h2 class="section-title text-center gs-reveal">Covers</h2>
-      <p class="section-subtitle text-center gs-reveal">Repertorio inspirado en Pop y R&B</p>
-      
-      <div class="covers-grid gs-reveal">
-        <!-- Bloque 1 -->
-        <div class="video-container">
-          <video poster="images and videos/Fotos/_DSC1750.jpg" muted playsinline controls>
-            <!-- <source src="images and videos/cover1.mp4" type="video/mp4"> -->
-            Tu navegador no soporta el formato de video.
-          </video>
-        </div>
-        <!-- Bloque 2 -->
-        <div class="video-container">
-          <video poster="images and videos/Fotos/_DSC1948.jpg" muted playsinline controls>
-            <!-- <source src="images and videos/cover2.mp4" type="video/mp4"> -->
-            Tu navegador no soporta el formato de video.
-          </video>
-        </div>
-        <!-- Bloque 3 -->
-        <div class="video-container">
-          <video poster="images and videos/Fotos/_DSC1769.jpg" muted playsinline controls>
-            <!-- <source src="images and videos/cover3.mp4" type="video/mp4"> -->
-            Tu navegador no soporta el formato de video.
-          </video>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======================== SHOW ======================== -->
-  <section id="show" class="show-section">
-    <div class="container text-center">
-      <h2 class="section-title gs-reveal">El Show</h2>
-      
-      <!-- Texto introductorio mejorado con tipografía atractiva y resaltados -->
-      <div class="show-intro gs-reveal">
-        <p class="lead-text">
-          Diseñado para crear un <span class="highlight">momento especial</span>, con la voz como protagonista y una puesta cuidada.
-        </p>
-      </div>
-      
-      <div class="pricing-grid gs-reveal">
-        <!-- Formato Solista -->
-        <a href="#contacto" class="pricing-card" style="color: inherit; text-decoration: none; cursor: pointer;">
-          <div class="card-header">
-            <h3>Formato Solista</h3>
-            <p class="card-desc">Perfecto para mantener la energía con pistas seleccionadas previamente.</p>
+          <div class="contact-alt">
+            <p>¿Preferís escribir por redes?</p>
+            <a class="contact-alt-link" href="https://www.instagram.com/martimanduci" target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg>
+              <span>Mensaje directo en Instagram <span class="handle">@martimanduci</span></span>
+            </a>
           </div>
-          <ul class="pricing-features">
-            <li><span class="check-icon">✓</span> <span class="feature-text"><strong>Voz Principal</strong> protagonista</span></li>
-            <li><span class="check-icon">✓</span> <span class="feature-text"><strong>Pistas Instrumentales</strong> de alta calidad</span></li>
-            <li><span class="check-icon">✓</span> <span class="feature-text"><strong>Repertorio emotivo</strong> y potente</span></li>
-          </ul>
-        </a>
-        
-        <!-- Formato Acústico -->
-        <a href="#contacto" class="pricing-card featured-card" style="color: inherit; text-decoration: none; cursor: pointer;">
-          <div class="card-header">
-            <h3>Formato Acústico</h3>
-            <p class="card-desc">Una versión cálida y orgánica acompañada de músicos en vivo.</p>
+        </div>
+
+        <div class="contact-card reveal">
+          <form class="contact-form" id="contact-form"
+                action="https://formsubmit.co/martinamanduciredes@gmail.com" method="POST"
+                data-ajax-action="https://formsubmit.co/ajax/martinamanduciredes@gmail.com" novalidate>
+            <!-- Configuración de FormSubmit -->
+            <input type="hidden" name="_subject" value="Nueva consulta desde martimanduci (web)">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <!-- Campo trampa anti-spam: invisible para personas -->
+            <div class="hp" aria-hidden="true">
+              <label for="hp-field">No completar</label>
+              <input type="text" id="hp-field" name="_honey" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="name">Nombre</label>
+                <input type="text" id="name" name="nombre" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="date">Fecha del evento <span class="optional">(opcional)</span></label>
+              <input type="date" id="date" name="fecha">
+            </div>
+
+            <div class="field">
+              <label for="message">¿Qué tenés en mente?</label>
+              <textarea id="message" name="mensaje" rows="5" required placeholder="Tipo de evento, lugar, cantidad de invitados, formato que te interesa…"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+              <span class="btn-label">Enviar consulta</span>
+            </button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 3. MI SHOW ======================== -->
+    <section id="show" class="section show" aria-labelledby="show-title">
+      <div class="container show-grid">
+        <div class="show-head reveal">
+          <p class="eyebrow">En vivo</p>
+          <h2 id="show-title" class="section-title">Mi <em>show</em></h2>
+          <p class="section-lead">Diseñado para crear un momento especial, con la voz como protagonista y una puesta cuidada.</p>
+        </div>
+
+        <figure class="show-video reveal">
+          <div class="vertical-frame">
+            <video id="show-video" class="show-video-el" playsinline muted loop preload="none"
+                   poster="assets/img/poster-presentacion.webp" width="720" height="1276"
+                   aria-label="Video de presentación de Marti Manduci">
+              <source src="assets/video/presentacion.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="false">
+              <svg class="icon-muted" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg>
+              <svg class="icon-sound" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+              <span class="sound-toggle-label">Activar sonido</span>
+            </button>
+            <button type="button" class="play-toggle" id="play-toggle" aria-label="Pausar video">
+              <svg class="icon-pause" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+              <svg class="icon-play" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg>
+            </button>
           </div>
-          <ul class="pricing-features">
-            <li><span class="check-icon">✓</span> <span class="feature-text"><strong>Voz Principal</strong> al natural</span></li>
-            <li><span class="check-icon">✓</span> <span class="feature-text"><strong>Piano o Guitarra</strong> en vivo</span></li>
-            <li><span class="check-icon">✓</span> <span class="feature-text"><strong>Mayor intimidad</strong> y conexión</span></li>
-          </ul>
-        </a>
+          <figcaption>Presentación · Marti Manduci</figcaption>
+        </figure>
+
+        <div class="show-formats">
+          <article class="format-card reveal">
+            <span class="format-num">01</span>
+            <h3>Formato solista</h3>
+            <p>Perfecto para mantener la energía con pistas seleccionadas previamente.</p>
+            <ul>
+              <li><strong>Voz principal</strong> protagonista</li>
+              <li><strong>Pistas instrumentales</strong> de alta calidad</li>
+              <li><strong>Repertorio</strong> emotivo y potente</li>
+            </ul>
+          </article>
+
+          <article class="format-card format-card--warm reveal">
+            <span class="format-num">02</span>
+            <h3>Formato acústico</h3>
+            <p>Una versión cálida y orgánica acompañada de músicos en vivo.</p>
+            <ul>
+              <li><strong>Voz principal</strong> al natural</li>
+              <li><strong>Piano o guitarra</strong> en vivo</li>
+              <li><strong>Mayor intimidad</strong> y conexión</li>
+            </ul>
+          </article>
+
+          <div class="show-cta reveal">
+            <a href="#contacto" class="btn btn-primary">Hablemos de tu evento</a>
+            <p>Contanos la fecha y el tipo de evento y armamos la propuesta.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 4. MÚSICA ======================== -->
+    <section id="musica" class="section music" aria-labelledby="musica-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Canciones originales</p>
+          <h2 id="musica-title" class="section-title">Música</h2>
+        </div>
+
+        <div class="music-grid">
+          <div class="music-player reveal">
+            <div class="yt-facade" id="yt-facade" data-video="yd74XTLviMw">
+              <img src="https://i.ytimg.com/vi/yd74XTLviMw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360" id="yt-thumb">
+              <button type="button" class="yt-play" id="yt-play" aria-label="Reproducir “en otra vida” (video oficial) en YouTube">
+                <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg>
+              </button>
+              <p class="yt-caption"><span id="yt-kind">Video oficial</span><strong id="yt-title">en otra vida</strong></p>
+            </div>
+
+            <ul class="track-list" aria-label="Elegí una canción">
+              <li>
+                <button type="button" class="track is-active" aria-pressed="true"
+                        data-video="yd74XTLviMw" data-title="en otra vida" data-kind="Video oficial">
+                  <span class="track-num">01</span>
+                  <span class="track-name">en otra vida</span>
+                  <span class="track-kind">Video oficial</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="track" aria-pressed="false"
+                        data-video="YO03yv3yVBI" data-title="Nuestra foto" data-kind="Audio oficial">
+                  <span class="track-num">02</span>
+                  <span class="track-name">Nuestra foto</span>
+                  <span class="track-kind">Audio oficial</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="music-spotify reveal">
+            <!-- El reproductor de Spotify se crea desde js/main.js (API oficial) para coordinarlo con el resto -->
+            <div id="spotify-embed" class="spotify-placeholder" data-uri="spotify:artist:613LlOhZqqAM2Y073pHQsm"></div>
+            <noscript>
+              <iframe title="Marti Manduci en Spotify"
+                      src="https://open.spotify.com/embed/artist/613LlOhZqqAM2Y073pHQsm?utm_source=generator&amp;theme=0"
+                      width="100%" height="352" loading="lazy"
+                      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+            </noscript>
+            <div class="platform-links">
+              <a href="https://open.spotify.com/artist/613LlOhZqqAM2Y073pHQsm" target="_blank" rel="noopener noreferrer">Escuchala en Spotify ↗</a>
+              <a href="https://www.youtube.com/@MartiManduci" target="_blank" rel="noopener noreferrer">Canal de YouTube ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 5. COVERS ======================== -->
+    <section id="covers" class="section covers" aria-labelledby="covers-title">
+      <div class="container">
+        <div class="section-head section-head--row reveal">
+          <div>
+            <p class="eyebrow">Repertorio inspirado en Pop y R&amp;B</p>
+            <h2 id="covers-title" class="section-title">Covers</h2>
+          </div>
+          <div class="scroller-nav" aria-hidden="true">
+            <button type="button" class="scroller-btn" data-dir="-1" tabindex="-1">←</button>
+            <button type="button" class="scroller-btn" data-dir="1" tabindex="-1">→</button>
+          </div>
+        </div>
       </div>
 
-      <div class="gs-reveal" style="margin-top: 40px;">
-        <a href="#contacto" class="btn-primary">Más información</a>
-      </div>
-    </div>
-  </section>
+      <ul class="covers-list reveal" id="covers-list">
+        <li class="cover-card" data-src="assets/video/listen.mp4">
+          <img src="assets/img/poster-listen.webp" alt="" loading="lazy" width="540" height="960">
+          <button type="button" class="cover-play" aria-label="Reproducir cover de Listen, de Beyoncé">
+            <span class="cover-play-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg></span>
+          </button>
+          <p class="cover-meta"><strong>Listen</strong><span>Beyoncé</span></p>
+        </li>
+        <li class="cover-card" data-src="assets/video/nobody-gets-me.mp4">
+          <img src="assets/img/poster-nobody-gets-me.webp" alt="" loading="lazy" width="540" height="956">
+          <button type="button" class="cover-play" aria-label="Reproducir cover de Nobody Gets Me, de SZA">
+            <span class="cover-play-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg></span>
+          </button>
+          <p class="cover-meta"><strong>Nobody Gets Me</strong><span>SZA</span></p>
+        </li>
+        <li class="cover-card" data-src="assets/video/past-life.mp4">
+          <img src="assets/img/poster-past-life.webp" alt="" loading="lazy" width="540" height="962">
+          <button type="button" class="cover-play" aria-label="Reproducir cover de Past Life, de Ariana Grande">
+            <span class="cover-play-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg></span>
+          </button>
+          <p class="cover-meta"><strong>Past Life</strong><span>Ariana Grande</span></p>
+        </li>
+        <li class="cover-card" data-src="assets/video/true-story.mp4">
+          <img src="assets/img/poster-true-story.webp" alt="" loading="lazy" width="540" height="960">
+          <button type="button" class="cover-play" aria-label="Reproducir cover de True Story, de Ariana Grande">
+            <span class="cover-play-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg></span>
+          </button>
+          <p class="cover-meta"><strong>True Story</strong><span>Ariana Grande</span></p>
+        </li>
+        <li class="cover-card" data-src="assets/video/vampire.mp4">
+          <img src="assets/img/poster-vampire.webp" alt="" loading="lazy" width="540" height="960">
+          <button type="button" class="cover-play" aria-label="Reproducir cover de Vampire, de Olivia Rodrigo">
+            <span class="cover-play-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg></span>
+          </button>
+          <p class="cover-meta"><strong>Vampire</strong><span>Olivia Rodrigo</span></p>
+        </li>
+      </ul>
+      <p class="covers-hint" aria-hidden="true">Deslizá para ver más →</p>
+    </section>
 
-  <!-- ======================== CONTACTO ======================== -->
-  <section id="contacto" class="contact-section">
-    <div class="container text-center">
-      <h2 class="section-title gs-reveal" style="margin-bottom: 40px;">Contacto</h2>
-      
-      <div class="contact-container gs-reveal">
-        <form action="https://formsubmit.co/martinamanduciredes@gmail.com" method="POST" class="contact-form">
-          <!-- Configuración de FormSubmit -->
-          <input type="hidden" name="_subject" value="Nuevo mensaje desde tu sitio web!">
-          <input type="hidden" name="_captcha" value="false">
-          
-          <div class="form-group">
-            <input type="text" name="name" id="name" placeholder="Tu Nombre" required>
-          </div>
-          <div class="form-group">
-            <input type="email" name="email" id="email" placeholder="Tu Correo Electrónico" required>
-          </div>
-          <div class="form-group">
-            <textarea name="message" id="message" rows="5" placeholder="Compartinos la fecha, el estilo de tu evento y los datos necesarios. Te contactaremos para diseñar una experiencia musical personalizada" required></textarea>
-          </div>
-          <div id="form-status" class="form-status"></div>
-          <button type="submit" class="btn-primary" style="width: 100%;">Enviar Mensaje</button>
-        </form>
-      </div>
-    </div>
-  </section>
+    <!-- ======================== 6. HISTORIA DE MARTI ======================== -->
+    <section id="historia" class="section story" aria-labelledby="historia-title">
+      <div class="container story-grid">
+        <div class="story-photo reveal">
+          <img src="assets/img/dsc1216-640.webp"
+               srcset="assets/img/dsc1216-640.webp 640w, assets/img/dsc1216-1200.webp 1200w"
+               sizes="(min-width: 960px) 40vw, 90vw"
+               width="1200" height="1812" loading="lazy"
+               alt="Retrato de Marti Manduci con corset celeste y saco negro, iluminada por reflejos de luz cálida">
+        </div>
 
-  <!-- ======================== FOOTER ======================== -->
-  <footer class="footer">
-    <div class="container text-center">
-      <div class="footer-socials gs-reveal">
-        <a href="https://www.instagram.com/martimanduci" target="_blank" rel="noopener noreferrer" title="Instagram">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-        </a>
-        <a href="https://www.tiktok.com/@martimanduci_?_r=1&_t=ZS-95cQZXSJfAy" target="_blank" rel="noopener noreferrer" title="TikTok">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
-        </a>
-        <a href="https://www.youtube.com/@martimanduci" target="_blank" rel="noopener noreferrer" title="YouTube">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
-        </a>
-        <a href="https://open.spotify.com/intl-es/artist/613LlOhZqqAM2Y073pHQsm?si=eFDSMO-1SpK6L9RDiPLr_A" target="_blank" rel="noopener noreferrer" title="Spotify">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
-            <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.562.387-.857.207-2.35-1.434-5.305-1.76-8.785-.964-.335.077-.67-.133-.746-.467-.077-.334.132-.67.467-.746 3.805-.87 7.076-.496 9.714 1.115.294.18.386.562.207.855zm1.03-2.3c-.226.366-.704.482-1.07.256-2.686-1.65-6.785-2.13-9.965-1.166-.412.125-.845-.106-.97-.517-.124-.413.107-.845.52-.97 3.63-1.1 8.318-.56 11.428 1.352.366.226.48.704.256 1.045zm.116-2.404c-3.21-1.905-8.5-2.08-11.56-1.15-.494.15-1.01-.13-1.16-.624-.15-.493.13-1.01.624-1.16 3.51-1.066 9.35-.86 13.06 1.34.444.264.59.84.326 1.284-.264.443-.84.59-1.284.326z"/>
-          </svg>
-        </a>
+        <div class="story-text">
+          <p class="eyebrow reveal">Sobre Marti</p>
+          <h2 id="historia-title" class="section-title reveal">Historia de <em>Marti</em></h2>
+
+          <p class="story-stat reveal"><span class="story-stat-num">4</span><span class="story-stat-label">octavas de<br>rango vocal</span></p>
+
+          <div class="story-body">
+            <p class="reveal">Con un rango vocal de 4 octavas, Marti Manduci es una cantante y compositora nacida en 2003 en Buenos Aires, Argentina. Con una fuerte pasión por la música, combina melodías suaves con letras profundas y emotivas.</p>
+            <p class="reveal">Desde los 6 años se dedica a cantar y trabajar en su voz, fusionando Pop y R&amp;B con una sensibilidad única.</p>
+            <p class="reveal">Sigue los pasos de sus grandes influencias en la música:</p>
+            <ul class="influences reveal" aria-label="Influencias">
+              <li>Whitney Houston</li>
+              <li>Mariah Carey</li>
+              <li>Céline Dion</li>
+              <li>Demi Lovato</li>
+              <li>Ariana Grande</li>
+            </ul>
+          </div>
+
+          <div class="story-cta reveal">
+            <a href="#contacto" class="btn btn-primary">Escribile a Marti</a>
+            <a href="https://www.instagram.com/martimanduci" class="text-link" target="_blank" rel="noopener noreferrer">Seguila en Instagram ↗</a>
+          </div>
+        </div>
       </div>
-      <p>&copy; 2026 Marti Manduci. Todos los derechos reservados.</p>
+
+      <!-- Tira de fotos: se respetan las proporciones originales, sin recortes -->
+      <ul class="filmstrip reveal" aria-label="Fotos de Marti Manduci">
+        <li><img src="assets/img/dsc1750-640.webp" srcset="assets/img/dsc1750-640.webp 640w, assets/img/dsc1750-1200.webp 1200w" sizes="(min-width: 960px) 34vw, 80vw" width="1200" height="795" loading="lazy" alt="Marti mira a cámara frente a una pared cubierta de papeles"></li>
+        <li><img src="assets/img/dsc1222-640.webp" srcset="assets/img/dsc1222-640.webp 640w, assets/img/dsc1222-1200.webp 1200w" sizes="(min-width: 960px) 15vw, 36vw" width="1200" height="1812" loading="lazy" alt="Marti sonríe de costado, iluminada con luz cálida"></li>
+        <li><img src="assets/img/dsc1390-640.webp" srcset="assets/img/dsc1390-640.webp 640w, assets/img/dsc1390-1200.webp 1200w" sizes="(min-width: 960px) 34vw, 80vw" width="1200" height="795" loading="lazy" alt="Marti de pie frente a una pared verde agua, con saco negro"></li>
+        <li><img src="assets/img/dsc1948-640.webp" srcset="assets/img/dsc1948-640.webp 640w, assets/img/dsc1948-1200.webp 1200w" sizes="(min-width: 960px) 34vw, 80vw" width="1200" height="795" loading="lazy" alt="Marti sentada junto a una pared con frases escritas a mano"></li>
+        <li><img src="assets/img/dsc1217-640.webp" srcset="assets/img/dsc1217-640.webp 640w, assets/img/dsc1217-1200.webp 1200w" sizes="(min-width: 960px) 15vw, 36vw" width="1200" height="1812" loading="lazy" alt="Marti mira hacia la luz, con corset celeste"></li>
+        <li><img src="assets/img/dsc1769-640.webp" srcset="assets/img/dsc1769-640.webp 640w, assets/img/dsc1769-1200.webp 1200w" sizes="(min-width: 960px) 34vw, 80vw" width="1200" height="795" loading="lazy" alt="Marti sentada en una silla de estilo antiguo, mirando a un costado"></li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- ======================== PIE ======================== -->
+  <footer class="site-footer" id="site-footer">
+    <div class="container footer-inner">
+      <img src="assets/img/logo-blanco-480.webp" alt="Marti Manduci" width="480" height="66" class="footer-logo" loading="lazy">
+      <ul class="footer-socials" aria-label="Redes sociales">
+        <li><a href="https://www.instagram.com/martimanduci" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg>
+        </a></li>
+        <li><a href="https://www.tiktok.com/@martimanduci_" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V3a5 5 0 0 0 5 5"/></svg>
+        </a></li>
+        <li><a href="https://www.youtube.com/@MartiManduci" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>
+        </a></li>
+        <li><a href="https://www.youtube.com/@MartiManduci/shorts" target="_blank" rel="noopener noreferrer" aria-label="YouTube Shorts">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="4"/><path d="m10.5 9.5 4 2.5-4 2.5z" fill="currentColor"/></svg>
+        </a></li>
+        <li><a href="https://open.spotify.com/artist/613LlOhZqqAM2Y073pHQsm" target="_blank" rel="noopener noreferrer" aria-label="Spotify">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M7 9.5c3.5-1 7.2-.6 10 1M7.6 12.7c2.8-.7 5.7-.4 8 .9M8.3 15.7c2.2-.5 4.3-.3 6 .7"/></svg>
+        </a></li>
+      </ul>
+      <p class="footer-copy">© <span id="year">2026</span> Marti Manduci · <a href="#inicio">Volver arriba ↑</a></p>
     </div>
   </footer>
 
-  <!-- ======================== SCRIPTS ======================== -->
-  <!-- 1. Importamos GSAP y ScrollTrigger desde un CDN para las animaciones complejas -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-  
-  <!-- 2. Importamos nuestro script personalizado -->
-  <script src="js/main.js"></script>
+  <!-- ======================== ACCESO FLOTANTE ======================== -->
+  <a href="#contacto" class="float-cta" id="float-cta" aria-label="Escribile a Marti: ir al formulario de contacto">
+    <span class="float-cta-label" aria-hidden="true">Escribile a Marti</span>
+    <span class="float-cta-disc" aria-hidden="true">
+      <svg class="float-cta-ring" viewBox="0 0 100 100">
+        <defs><path id="ring-path" d="M50 50 m-37 0 a37 37 0 1 1 74 0 a37 37 0 1 1 -74 0"/></defs>
+        <text><textPath href="#ring-path" textLength="228">ESCRIBILE A MARTI · CONTACTO · </textPath></text>
+      </svg>
+      <svg class="float-cta-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.4-4.6A7.5 7.5 0 1 1 20 11.5z"/><path d="M8.8 10.2c0-1 .8-1.7 1.7-1.7.6 0 1.1.3 1.5.8.4-.5.9-.8 1.5-.8.9 0 1.7.7 1.7 1.7 0 1.9-3.2 3.8-3.2 3.8s-3.2-1.9-3.2-3.8z"/></svg>
+    </span>
+  </a>
+
+  <script src="js/main.js?v=7" defer></script>
 </body>
 </html>
